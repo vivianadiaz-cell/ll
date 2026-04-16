@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juguetería Feliz - Catálogo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9795ff;
+            --primary-dark: #e55a79;
+            --secondary: #5d9fff;
+            --secondary-dark: #4a8ae8;
+            --accent: #fc6ae8;
+            --light: #fff9f9;
+            --dark: #333;
+            --gray: #f0f0f0;
+            --success: #4CAF50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7ff;
+            color: var(--dark);
+            padding: 20px;
+            background-image: radial-gradient(#ffcc00 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .carrito-icon-container {
+            position: relative;
+        }
+        
+        .carrito-icon {
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .carrito-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .carrito-contador {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--accent);
+            color: var(--dark);
+            font-weight: bold;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .juguetes-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .categorias {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .categoria-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background-color: var(--gray);
+            color: var(--dark);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .categoria-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .categoria-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .categoria-btn:nth-child(2).active {
+            background-color: var(--secondary);
+        }
+        
+        .categoria-btn:nth-child(3).active {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .juguetes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .juguete-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .juguete-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .juguete-img {
+            width: 100%;
+            height: 160px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .juguete-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .juguete-card:hover .juguete-img img {
+            transform: scale(1.05);
+        }
+        
+        .juguete-nombre {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: var(--dark);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .juguete-precio {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .juguete-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .juguete-btn:hover {
+            background-color: var(--secondary-dark);
+            transform: scale(1.05);
+        }
+        
+        .juguete-btn.added {
+            background-color: var(--success);
+        }
+        
+        .ir-carrito-btn {
+            display: block;
+            margin: 30px auto 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        .ir-carrito-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .categorias {
+                flex-direction: column;
+            }
+            
+            .juguetes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-store"></i> Juguetería Feliz</h1>
+                <p>Selecciona tus juguetes favoritos y agrégalos al carrito</p>
+            </div>
+            <div class="carrito-icon-container">
+                <a href="carrito.html" id="carrito-link">
+                    <i class="fas fa-shopping-cart carrito-icon"></i>
+                    <div class="carrito-contador" id="carrito-contador">0</div>
+                </a>
+            </div>
+        </header>
+        
+        <main class="juguetes-container">
+            <div class="categorias">
+                <button class="categoria-btn active" data-categoria="todos">Todos los Juguetes</button>
+                <button class="categoria-btn" data-categoria="niños">Para Niños</button>
+                <button class="categoria-btn" data-categoria="niñas">Para Niñas</button>
+            </div>
+            
+            <div class="juguetes-grid" id="juguetes-grid">
+                <!-- Los juguetes se cargarán con JavaScript -->
+            </div>
+            
+            <a href="carrito.html" class="ir-carrito-btn">
+                <i class="fas fa-shopping-cart"></i> Ver Carrito y Pagar
+            </a>
+        </main>
+    </div>
+
+    <script>
+        // Base de datos de juguetes con URLs de imágenes reales
+        const juguetes = [
+            // Juguetes para niños
+            { id: 1, nombre: "Carro de Carreras", precio: 24.99, categoria: "niños", imagen: "img/1.png" },
+            { id: 2, nombre: "Set de Construcción", precio: 34.99, categoria: "niños", imagen: "img/2.png" },
+            { id: 3, nombre: "Figura de Acción", precio: 14.99, categoria: "niños", imagen: "img/3.png" },
+            { id: 4, nombre: "Avión de Control Remoto", precio: 49.99, categoria: "niños", imagen: "img/4.png" },
+            { id: 5, nombre: "Pistola de Agua", precio: 12.99, categoria: "niños", imagen: "img/5.png" },
+            { id: 6, nombre: "Pelota de Fútbol", precio: 19.99, categoria: "niños", imagen: "img/6.png" },
+            { id: 7, nombre: "Robot Transformable", precio: 39.99, categoria: "niños", imagen: "img/7.png" },
+            { id: 8, nombre: "Set de Herramientas", precio: 29.99, categoria: "niños", imagen: "img/8.png" },
+            { id: 9, nombre: "Tren Eléctrico", precio: 59.99, categoria: "niños", imagen: "img/9.png" },
+            { id: 10, nombre: "Superhéroe Hombre Araña", precio: 9.99, categoria: "niños", imagen: "img/10.png" },
+            { id: 11, nombre: "Microscopio", precio: 44.99, categoria: "niños", imagen: "img/11.png" },
+            { id: 12, nombre: "Kit de Magia", precio: 22.99, categoria: "niños", imagen: "img/12.png" },
+            { id: 13, nombre: "Set de Dinosaurios", precio: 31.99, categoria: "niños", imagen: "img/13.png" },
+            { id: 14, nombre: "Camión de Bomberos", precio: 36.99, categoria: "niños", imagen: "img/14.png" },
+            { id: 15, nombre: "Pista de Canicas", precio: 41.99, categoria: "niños", imagen: "img/15.png" },
+            { id: 16, nombre: "Binoculares", precio: 28.99, categoria: "niños", imagen: "img/16.png" },
+            { id: 17, nombre: "Set de Policía", precio: 32.99, categoria: "niños", imagen: "img/17.png" },
+            { id: 18, nombre: "Helicóptero", precio: 38.99, categoria: "niños", imagen: "img/18.png" },
+            { id: 19, nombre: "Barco Pirata", precio: 45.99, categoria: "niños", imagen: "img/19.png" },
+            { id: 20, nombre: "Coche de Carreras RC", precio: 69.99, categoria: "niños", imagen: "img/20.png" },
+            { id: 21, nombre: "Kit de Ciencias", precio: 37.99, categoria: "niños", imagen: "img/21.png" },
+            { id: 22, nombre: "Blasters Láser", precio: 29.99, categoria: "niños", imagen: "img/22.png" },
+            { id: 23, nombre: "Set de Espacio", precio: 42.99, categoria: "niños", imagen: "img/23.png" },
+            { id: 24, nombre: "Monster Truck", precio: 34.99, categoria: "niños", imagen: "img/24.png" },
+            { id: 25, nombre: "Set de Explorador", precio: 39.99, categoria: "niños", imagen: "img/25.png" },
+            
+            // Juguetes para niñas
+            { id: 26, nombre: "Muñeca de Moda", precio: 29.99, categoria: "niñas", imagen: "img/26.png" },
+            { id: 27, nombre: "Casa de Muñecas", precio: 79.99, categoria: "niñas", imagen: "img/27.png" },
+            { id: 28, nombre: "Set de Maquillaje", precio: 19.99, categoria: "niñas", imagen: "img/28.png" },
+            { id: 29, nombre: "Kit de Peluquería", precio: 24.99, categoria: "niñas", imagen: "img/29.png" },
+            { id: 30, nombre: "Vestido de Princesa", precio: 34.99, categoria: "niñas", imagen: "img/30.png" },
+            { id: 31, nombre: "Set de Té", precio: 27.99, categoria: "niñas", imagen: "img/31.png" },
+            { id: 32, nombre: "Pony de Juguete", precio: 39.99, categoria: "niñas", imagen: "img/32.png" },
+            { id: 33, nombre: "Kit de Manualidades", precio: 22.99, categoria: "niñas", imagen: "img/33.png" },
+            { id: 34, nombre: "Bebé que Llora", precio: 32.99, categoria: "niñas", imagen: "img/34.png" },
+            { id: 35, nombre: "Cocina de Juguete", precio: 89.99, categoria: "niñas", imagen: "img/35.png" },
+            { id: 36, nombre: "Set de Joyería", precio: 18.99, categoria: "niñas", imagen: "img/36.png" },
+            { id: 37, nombre: "Carruaje de Hadas", precio: 42.99, categoria: "niñas", imagen: "img/37.png" },
+            { id: 38, nombre: "Máquina de Coser", precio: 37.99, categoria: "niñas", imagen: "img/38.png" },
+            { id: 39, nombre: "Tienda de Juguete", precio: 65.99, categoria: "niñas", imagen: "img/39.png" },
+            { id: 40, nombre: "Set de Veterinaria", precio: 44.99, categoria: "niñas", imagen: "img/40.png" },
+            { id: 41, nombre: "Triciclo Rosado", precio: 59.99, categoria: "niñas", imagen: "img/41.png" },
+            { id: 42, nombre: "Bolso de Princesa", precio: 21.99, categoria: "niñas", imagen: "img/42.png" },
+            { id: 43, nombre: "Set de Spa", precio: 28.99, categoria: "niñas", imagen: "img/43.png" },
+            { id: 44, nombre: "Castillo de Juguete", precio: 49.99, categoria: "niñas", imagen: "img/44.png" },
+            { id: 45, nombre: "Caja Registradora", precio: 32.99, categoria: "niñas", imagen: "img/45.png" },
+            { id: 46, nombre: "Set de Pastelería", precio: 36.99, categoria: "niñas", imagen: "img/46.png" },
+            { id: 47, nombre: "Telar de Pulseras", precio: 16.99, categoria: "niñas", imagen: "img/47.png" },
+            { id: 48, nombre: "Espejo Mágico", precio: 23.99, categoria: "niñas", imagen: "img/48.png" },
+            { id: 49, nombre: "Cuna para Muñecas", precio: 41.99, categoria: "niñas", imagen: "img/49.png" },
+            { id: 50, nombre: "Maletín de Doctora", precio: 34.99, categoria: "niñas", imagen: "img/50.png" },
+            { id: 51, nombre: "Set de Jardinería", precio: 29.99, categoria: "niñas", imagen: "img/51.png" },
+            { id: 52, nombre: "Estudio de Baile", precio: 54.99, categoria: "niñas", imagen: "img/52.png" },
+            { id: 53, nombre: "Acuario de Sirenas", precio: 47.99, categoria: "niñas", imagen: "img/53.png" },
+            { id: 54, nombre: "Piano Musical", precio: 29.99, categoria: "niñas", imagen: "img/54.png" },
+            { id: 55, nombre: "Coche de Bebé", precio: 43.99, categoria: "niñas", imagen: "img/55.png" }
+        ];
+
+        // Variables globales
+        let carrito = [];
+        let categoriaActual = "todos";
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarCarritoDesdeStorage();
+            renderizarJuguetes();
+            actualizarContadorCarrito();
+            
+            // Configurar eventos
+            document.querySelectorAll('.categoria-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    cambiarCategoria(this.dataset.categoria);
+                });
+            });
+        });
+
+        // Renderizar juguetes en el catálogo
+        function renderizarJuguetes() {
+            const juguetesGrid = document.getElementById('juguetes-grid');
+            juguetesGrid.innerHTML = '';
+            
+            const juguetesFiltrados = categoriaActual === 'todos' 
+                ? juguetes 
+                : juguetes.filter(juguete => juguete.categoria === categoriaActual);
+            
+            juguetesFiltrados.forEach(juguete => {
+                const jugueteCard = document.createElement('div');
+                jugueteCard.className = 'juguete-card';
+                jugueteCard.innerHTML = `
+                    <div class="juguete-img">
+                        <img src="${juguete.imagen}" alt="${juguete.nombre}" onerror="this.src='https://via.placeholder.com/500x300?text=Juguete+${juguete.id}'">
+                    </div>
+                    <h3 class="juguete-nombre">${juguete.nombre}</h3>
+                    <div class="juguete-precio">$${juguete.precio.toFixed(2)}</div>
+                    <button class="juguete-btn" data-id="${juguete.id}">
+                        <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                    </button>
+                `;
+                
+                jugueteCard.querySelector('.juguete-btn').addEventListener('click', () => {
+                    agregarAlCarrito(juguete.id);
+                });
+                
+                juguetesGrid.appendChild(jugueteCard);
+            });
+        }
+
+        // Cambiar categoría de juguetes
+        function cambiarCategoria(categoria) {
+            categoriaActual = categoria;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.categoria-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.categoria === categoria) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            renderizarJuguetes();
+        }
+
+        // Agregar juguete al carrito
+        function agregarAlCarrito(id) {
+            const juguete = juguetes.find(j => j.id === id);
+            const itemExistente = carrito.find(item => item.id === id);
+            
+            if (itemExistente) {
+                itemExistente.cantidad++;
+            } else {
+                carrito.push({
+                    ...juguete,
+                    cantidad: 1
+                });
+            }
+            
+            guardarCarritoEnStorage();
+            actualizarContadorCarrito();
+            
+            // Animación de confirmación
+            const boton = document.querySelector(`.juguete-btn[data-id="${id}"]`);
+            const originalTexto = boton.innerHTML;
+            boton.innerHTML = '<i class="fas fa-check"></i> ¡Agregado!';
+            boton.classList.add('added');
+            
+            setTimeout(() => {
+                boton.innerHTML = originalTexto;
+                boton.classList.remove('added');
+            }, 1000);
+        }
+
+        // Actualizar contador del carrito
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((total, item) => total + item.cantidad, 0);
+            document.getElementById('carrito-contador').textContent = totalItems;
+        }
+
+        // Guardar carrito en localStorage
+        function guardarCarritoEnStorage() {
+            localStorage.setItem('carritoJugueteria', JSON.stringify(carrito));
+        }
+
+        // Cargar carrito desde localStorage
+        function cargarCarritoDesdeStorage() {
+            const carritoGuardado = localStorage.getItem('carritoJugueteria');
+            if (carritoGuardado) {
+                carrito = JSON.parse(carritoGuardado);
+            }
+        }
+
+        // Función para obtener el carrito (se usará en carrito.html)
+        function obtenerCarrito() {
+            return carrito;
+        }
+
+        // Hacer la función disponible globalmente
+        window.obtenerCarrito = obtenerCarrito;
+    </script>
+</body>
+</html>

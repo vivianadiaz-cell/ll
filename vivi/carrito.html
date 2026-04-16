@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juguetería Feliz - Carrito de Compras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* [MANTENGO TODOS LOS ESTILOS IGUALES] */
+        :root {
+            --primary: #ff6b8b;
+            --primary-dark: #e55a79;
+            --secondary: #5d9fff;
+            --secondary-dark: #4a8ae8;
+            --accent: #ffcc00;
+            --light: #fff9f9;
+            --dark: #333;
+            --gray: #f0f0f0;
+            --success: #4CAF50;
+            --warning: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7ff;
+            color: var(--dark);
+            padding: 20px;
+            background-image: radial-gradient(#ffcc00 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .volver-btn {
+            background-color: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .volver-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .contenido {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        
+        .carrito-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .carrito-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--gray);
+        }
+        
+        .carrito-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .carrito-icon {
+            font-size: 1.8rem;
+        }
+        
+        .vaciar-carrito {
+            background-color: #ffebee;
+            color: #f44336;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .vaciar-carrito:hover {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .carrito-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            max-height: 400px;
+            padding-right: 10px;
+        }
+        
+        .carrito-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--gray);
+            background-color: #fafafa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            gap: 15px;
+        }
+        
+        .item-imagen {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .item-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-info {
+            flex-grow: 1;
+        }
+        
+        .item-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .item-precio {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .item-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cantidad-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .cantidad-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .cantidad-numero {
+            font-weight: bold;
+            min-width: 25px;
+            text-align: center;
+        }
+        
+        .eliminar-item {
+            background-color: #ffebee;
+            color: #f44336;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .eliminar-item:hover {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .item-total {
+            font-weight: bold;
+            color: var(--dark);
+            min-width: 80px;
+            text-align: right;
+        }
+        
+        .carrito-vacio {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+        
+        .carrito-vacio i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        .carrito-vacio h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .resumen-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .resumen-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resumen-total {
+            background-color: var(--gray);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .total-linea {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .total-final {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--primary);
+            border-top: 2px dashed #ccc;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        
+        .metodo-pago {
+            margin-bottom: 25px;
+        }
+        
+        .metodo-pago h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pago-opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .pago-btn {
+            padding: 15px;
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            background-color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: left;
+        }
+        
+        .pago-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .pago-btn.selected {
+            border-color: var(--primary);
+            background-color: rgba(255, 107, 139, 0.1);
+        }
+        
+        .pago-icon {
+            font-size: 1.5rem;
+            width: 35px;
+        }
+        
+        .pago-detalles {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .pago-detalles.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .qr-container {
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 15px auto;
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 5px;
+        }
+        
+        .qr-instructions {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .form-tarjeta {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .row .form-group {
+            flex: 1;
+        }
+        
+        .pagar-tarjeta-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .pagar-tarjeta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .pagar-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 18px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+            margin-top: auto;
+        }
+        
+        .pagar-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        .pagar-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .pagar-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .mensaje-exito {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .mensaje-exito i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--success);
+        }
+        
+        .qr-pago-container {
+            text-align: center;
+        }
+        
+        .qr-pago-container img {
+            max-width: 200px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 1100px) {
+            .contenido {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .carrito-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .item-total {
+                text-align: center;
+            }
+            
+            .item-cantidad {
+                justify-content: center;
+            }
+            
+            .row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-shopping-cart"></i> Carrito de Compras</h1>
+                <p>Revisa tu carrito, selecciona método de pago y finaliza tu compra</p>
+            </div>
+            <a href="index.html" class="volver-btn">
+                <i class="fas fa-arrow-left"></i> Volver a la Tienda
+            </a>
+        </header>
+        
+        <div class="contenido">
+            <div class="carrito-container">
+                <div class="carrito-header">
+                    <h2 class="carrito-title"><i class="fas fa-boxes carrito-icon"></i> Mis Productos</h2>
+                    <button class="vaciar-carrito" id="vaciar-carrito">Vaciar Carrito</button>
+                </div>
+                
+                <div class="carrito-items" id="carrito-items">
+                    <!-- Los items del carrito se cargarán con JavaScript -->
+                </div>
+                
+                <div class="mensaje-exito" id="mensaje-exito">
+                    <h3><i class="fas fa-check-circle"></i> ¡Compra realizada con éxito!</h3>
+                    <p>Tu pedido ha sido procesado. Recibirás un correo con los detalles.</p>
+                    <p>Número de transacción: <strong id="numero-transaccion"></strong></p>
+                </div>
+            </div>
+            
+            <div class="resumen-container">
+                <h2 class="resumen-title"><i class="fas fa-receipt"></i> Resumen de Compra</h2>
+                
+                <div class="resumen-total">
+                    <div class="total-linea">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="total-linea">
+                        <span>Impuestos (3%):</span>
+                        <span id="impuestos">$0.00</span>
+                    </div>
+                    <div class="total-linea total-final">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="metodo-pago">
+                    <h3><i class="fas fa-credit-card"></i> Método de Pago</h3>
+                    <div class="pago-opciones">
+                        <button class="pago-btn" data-metodo="efectivo">
+                            <i class="fas fa-money-bill-wave pago-icon"></i>
+                            <span>Pagar en Efectivo<br><small>Genera código QR para pago en caja</small></span>
+                        </button>
+                        
+                        <button class="pago-btn" data-metodo="tarjeta">
+                            <i class="fas fa-credit-card pago-icon"></i>
+                            <span>Pago con Tarjeta<br><small>Ingresa los datos de tu tarjeta</small></span>
+                        </button>
+                        
+                        <button class="pago-btn" data-metodo="qr">
+                            <i class="fas fa-qrcode pago-icon"></i>
+                            <span>Pago con QR<br><small>Escanear código QR para pagar</small></span>
+                        </button>
+                    </div>
+                    
+                    <!-- Detalles para Pago en Efectivo (QR) -->
+                    <div class="pago-detalles" id="detalles-efectivo">
+                        <div class="qr-container">
+                            <h4><i class="fas fa-qrcode"></i> Código QR para pago en caja</h4>
+                            <p>Muestra este código QR al cajero para realizar el pago</p>
+                            <div class="qr-code" id="qr-efectivo">
+                                <!-- QR se generará dinámicamente -->
+                            </div>
+                            <div class="qr-instructions">
+                                <p><i class="fas fa-info-circle"></i> El QR contiene la lista de productos y el total a pagar.</p>
+                                <p>Acércate a caja con este código para finalizar tu compra.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detalles para Pago con Tarjeta -->
+                    <div class="pago-detalles" id="detalles-tarjeta">
+                        <h4><i class="fas fa-credit-card"></i> Ingresa los datos de tu tarjeta</h4>
+                        <div class="form-tarjeta">
+                            <div class="form-group">
+                                <label for="numero-tarjeta">Número de Tarjeta</label>
+                                <input type="text" id="numero-tarjeta" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nombre-tarjeta">Nombre en la Tarjeta</label>
+                                <input type="text" id="nombre-tarjeta" placeholder="JUAN PEREZ">
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group">
+                                    <label for="fecha-expiracion">Fecha de Expiración</label>
+                                    <input type="text" id="fecha-expiracion" placeholder="MM/AA">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="password" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            
+                            <button class="pagar-tarjeta-btn" id="pagar-tarjeta">
+                                <i class="fas fa-lock"></i> Pagar con Tarjeta
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Detalles para Pago con QR (TU QR) -->
+                    <div class="pago-detalles" id="detalles-qr">
+                        <div class="qr-pago-container">
+                            <h4><i class="fas fa-mobile-alt"></i> Pago con QR</h4>
+                            <p>Escanea este código QR con tu app de pagos</p>
+                            <!-- AQUÍ PON TU QR - cambia la ruta de la imagen -->
+                            <img src="tu-qr-aqui.png" alt="Código QR para pago" 
+                                 onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PagoJugueteria'">
+                            <div class="qr-instructions">
+                                <p><i class="fas fa-info-circle"></i> Usa tu app de pagos favorita para escanear este código.</p>
+                                <p>El pago se procesará automáticamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="pagar-btn" id="pagar-btn" disabled>
+                    <i class="fas fa-cash-register"></i> Proceder al Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librería para generar QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        // Variables globales
+        let carrito = [];
+        let metodoPago = null;
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarCarritoDesdeStorage();
+            actualizarCarrito();
+            
+            // Configurar eventos de métodos de pago
+            document.querySelectorAll('.pago-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    seleccionarMetodoPago(this.dataset.metodo);
+                });
+            });
+            
+            document.getElementById('vaciar-carrito').addEventListener('click', vaciarCarrito);
+            document.getElementById('pagar-btn').addEventListener('click', procesarPago);
+            document.getElementById('pagar-tarjeta').addEventListener('click', procesarTarjeta);
+            
+            // Formatear inputs de tarjeta
+            document.getElementById('numero-tarjeta').addEventListener('input', formatearNumeroTarjeta);
+            document.getElementById('fecha-expiracion').addEventListener('input', formatearFechaExpiracion);
+            
+            // Generar QR inicial si hay productos
+            if (carrito.length > 0) {
+                setTimeout(() => {
+                    generarQREfectivo();
+                    actualizarResumen();
+                }, 100);
+            }
+        });
+
+        // Cargar carrito desde localStorage
+        function cargarCarritoDesdeStorage() {
+            const carritoGuardado = localStorage.getItem('carritoJugueteria');
+            if (carritoGuardado) {
+                try {
+                    carrito = JSON.parse(carritoGuardado);
+                    console.log('Carrito cargado:', carrito);
+                } catch (e) {
+                    console.error('Error al cargar carrito:', e);
+                    carrito = [];
+                }
+            }
+        }
+
+        // Actualizar la visualización del carrito
+        function actualizarCarrito() {
+            const carritoItems = document.getElementById('carrito-items');
+            const pagarBtn = document.getElementById('pagar-btn');
+            
+            // Mostrar carrito vacío si no hay items
+            if (carrito.length === 0) {
+                carritoItems.innerHTML = `
+                    <div class="carrito-vacio">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega algunos juguetes desde la tienda</p>
+                        <a href="index.html" class="volver-btn" style="margin-top: 20px; display: inline-flex;">
+                            <i class="fas fa-store"></i> Ir a la Tienda
+                        </a>
+                    </div>
+                `;
+                pagarBtn.disabled = true;
+            } else {
+                // Renderizar items del carrito
+                carritoItems.innerHTML = '';
+                carrito.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'carrito-item';
+                    
+                    // Calcular total por producto
+                    const totalProducto = (item.precio * item.cantidad).toFixed(2);
+                    
+                    itemElement.innerHTML = `
+                        <div class="item-imagen">
+                            <img src="${item.imagen}" alt="${item.nombre}" onerror="this.src='https://via.placeholder.com/100x100?text=Juguete'">
+                        </div>
+                        <div class="item-info">
+                            <h4>${item.nombre}</h4>
+                            <div class="item-precio">$${item.precio.toFixed(2)} c/u</div>
+                            <div class="item-cantidad">
+                                <button class="cantidad-btn disminuir" data-id="${item.id}">-</button>
+                                <span class="cantidad-numero">${item.cantidad}</span>
+                                <button class="cantidad-btn aumentar" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">$${totalProducto}</div>
+                        <button class="eliminar-item" data-id="${item.id}">Eliminar</button>
+                    `;
+                    
+                    // Agregar eventos a los botones
+                    itemElement.querySelector('.aumentar').addEventListener('click', () => {
+                        aumentarCantidad(item.id);
+                    });
+                    
+                    itemElement.querySelector('.disminuir').addEventListener('click', () => {
+                        disminuirCantidad(item.id);
+                    });
+                    
+                    itemElement.querySelector('.eliminar-item').addEventListener('click', () => {
+                        eliminarDelCarrito(item.id);
+                    });
+                    
+                    carritoItems.appendChild(itemElement);
+                });
+                
+                // Habilitar botón de pagar si hay items en el carrito
+                pagarBtn.disabled = false;
+                
+                // Actualizar resumen y QR
+                actualizarResumen();
+                setTimeout(() => {
+                    generarQREfectivo();
+                }, 100);
+            }
+            
+            // Guardar carrito en localStorage
+            localStorage.setItem('carritoJugueteria', JSON.stringify(carrito));
+            
+            console.log('Carrito actualizado:', carrito);
+        }
+
+        // Actualizar el resumen de compra
+        function actualizarResumen() {
+            const subtotalElement = document.getElementById('subtotal');
+            const impuestosElement = document.getElementById('impuestos');
+            const totalElement = document.getElementById('total');
+            
+            // Calcular totales CORRECTAMENTE
+            const subtotal = carrito.reduce((total, item) => {
+                const itemTotal = parseFloat(item.precio) * parseInt(item.cantidad);
+                return total + itemTotal;
+            }, 0);
+            
+            const impuestos = subtotal * 0.03; // 3% de impuestos
+            const total = subtotal + impuestos;
+            
+            // Actualizar totales en la UI
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            impuestosElement.textContent = `$${impuestos.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Aumentar cantidad de un item
+        function aumentarCantidad(id) {
+            const item = carrito.find(item => item.id === id);
+            if (item) {
+                item.cantidad++;
+                actualizarCarrito();
+            }
+        }
+
+        // Disminuir cantidad de un item
+        function disminuirCantidad(id) {
+            const item = carrito.find(item => item.id === id);
+            if (item && item.cantidad > 1) {
+                item.cantidad--;
+                actualizarCarrito();
+            } else {
+                eliminarDelCarrito(id);
+            }
+        }
+
+        // Eliminar item del carrito
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarCarrito();
+        }
+
+        // Vaciar todo el carrito
+        function vaciarCarrito() {
+            if (carrito.length === 0) return;
+            
+            if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                carrito = [];
+                actualizarCarrito();
+                metodoPago = null;
+                
+                // Resetear botones de pago
+                document.querySelectorAll('.pago-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Ocultar detalles de pago
+                document.querySelectorAll('.pago-detalles').forEach(detalle => {
+                    detalle.classList.remove('active');
+                });
+                
+                // Limpiar QR
+                const qrContainer = document.getElementById('qr-efectivo');
+                qrContainer.innerHTML = '';
+            }
+        }
+
+        // Seleccionar método de pago
+        function seleccionarMetodoPago(metodo) {
+            metodoPago = metodo;
+            
+            // Actualizar botones de pago
+            document.querySelectorAll('.pago-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.dataset.metodo === metodo) {
+                    btn.classList.add('selected');
+                }
+            });
+            
+            // Mostrar detalles del método seleccionado
+            document.querySelectorAll('.pago-detalles').forEach(detalle => {
+                detalle.classList.remove('active');
+            });
+            
+            if (metodo === 'efectivo') {
+                document.getElementById('detalles-efectivo').classList.add('active');
+                generarQREfectivo();
+            } else if (metodo === 'tarjeta') {
+                document.getElementById('detalles-tarjeta').classList.add('active');
+            } else if (metodo === 'qr') {
+                document.getElementById('detalles-qr').classList.add('active');
+            }
+        }
+
+        // Generar QR para pago en efectivo (VERSIÓN CORREGIDA)
+        function generarQREfectivo() {
+            const qrContainer = document.getElementById('qr-efectivo');
+            qrContainer.innerHTML = '';
+            
+            if (carrito.length === 0) {
+                qrContainer.innerHTML = '<p>Carrito vacío</p>';
+                return;
+            }
+            
+            // Calcular totales
+            const subtotal = carrito.reduce((total, item) => total + (parseFloat(item.precio) * parseInt(item.cantidad)), 0);
+            const impuestos = subtotal * 0.03;
+            const total = subtotal + impuestos;
+            
+            // Generar ID único para la transacción
+            const transactionId = 'TX-' + Date.now().toString().substr(-6);
+            
+            // Crear texto MÁS CORTO para el QR (limitado a ~1000 caracteres)
+            let qrText = "JUGUETERIA FELIZ\n";
+            qrText += "====================\n";
+            qrText += `ID: ${transactionId}\n`;
+            qrText += `Fecha: ${new Date().toLocaleDateString('es-ES')}\n`;
+            qrText += `Hora: ${new Date().getHours()}:${new Date().getMinutes().toString().padStart(2, '0')}\n`;
+            qrText += "====================\n";
+            qrText += "PRODUCTOS:\n";
+            
+            // Limitar productos en el QR a los primeros 5 (para evitar overflow)
+            const productosMostrar = carrito.slice(0, 5);
+            
+            productosMostrar.forEach((item, index) => {
+                const itemTotal = (item.precio * item.cantidad).toFixed(2);
+                // Abreviar nombres largos
+                const nombreCorto = item.nombre.length > 20 ? item.nombre.substring(0, 17) + "..." : item.nombre;
+                qrText += `${index + 1}. ${nombreCorto} x${item.cantidad} = $${itemTotal}\n`;
+            });
+            
+            // Si hay más de 5 productos, indicarlo
+            if (carrito.length > 5) {
+                qrText += `... y ${carrito.length - 5} productos más\n`;
+            }
+            
+            qrText += "====================\n";
+            qrText += `Subtotal: $${subtotal.toFixed(2)}\n`;
+            qrText += `Impuestos (3%): $${impuestos.toFixed(2)}\n`;
+            qrText += `TOTAL: $${total.toFixed(2)}\n`;
+            qrText += "====================\n";
+            qrText += "METODO: EFECTIVO\n";
+            qrText += "PRESENTAR EN CAJA\n";
+            
+            console.log("Longitud del texto QR:", qrText.length, "caracteres");
+            
+            // Validar que no sea demasiado largo
+            if (qrText.length > 1000) {
+                // Si es muy largo, simplificar más
+                qrText = `JUGUETERIA FELIZ|ID:${transactionId}|TOTAL:$${total.toFixed(2)}|PROD:${carrito.length}|METODO:EFECTIVO`;
+            }
+            
+            // Generar QR con configuración para texto más corto
+            try {
+                new QRCode(qrContainer, {
+                    text: qrText,
+                    width: 180,
+                    height: 180,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L // Nivel bajo para más capacidad
+                });
+            } catch (e) {
+                console.error('Error generando QR:', e);
+                // Generar QR simple con solo el total si hay error
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: `JUGUETERIA FELIZ|TOTAL:$${total.toFixed(2)}|ID:${transactionId}`,
+                    width: 180,
+                    height: 180,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            }
+        }
+
+        // Formatear número de tarjeta
+        function formatearNumeroTarjeta(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formatted = '';
+            
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formatted += ' ';
+                }
+                formatted += value[i];
+            }
+            
+            e.target.value = formatted.substring(0, 19);
+        }
+
+        // Formatear fecha de expiración
+        function formatearFechaExpiracion(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            
+            e.target.value = value.substring(0, 5);
+        }
+
+        // Validar datos de tarjeta
+        function validarTarjeta() {
+            const numero = document.getElementById('numero-tarjeta').value.replace(/\s/g, '');
+            const nombre = document.getElementById('nombre-tarjeta').value.trim();
+            const fecha = document.getElementById('fecha-expiracion').value;
+            const cvv = document.getElementById('cvv').value;
+            
+            // Validar número de tarjeta (simulación)
+            if (numero.length !== 16 || !/^\d+$/.test(numero)) {
+                alert('Por favor, ingresa un número de tarjeta válido (16 dígitos)');
+                return false;
+            }
+            
+            if (nombre.length < 3) {
+                alert('Por favor, ingresa el nombre como aparece en la tarjeta');
+                return false;
+            }
+            
+            // Validar fecha MM/AA
+            if (!/^\d{2}\/\d{2}$/.test(fecha)) {
+                alert('Formato de fecha inválido. Usa MM/AA');
+                return false;
+            }
+            
+            // Validar CVV
+            if (cvv.length !== 3 || !/^\d+$/.test(cvv)) {
+                alert('CVV inválido. Debe tener 3 dígitos');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Procesar pago con tarjeta
+        function procesarTarjeta() {
+            if (!validarTarjeta()) {
+                return;
+            }
+            
+            // Verificar que hay productos en el carrito
+            if (carrito.length === 0) {
+                alert('Tu carrito está vacío. Agrega productos antes de pagar.');
+                return;
+            }
+            
+            // Calcular total para mostrar en confirmación
+            const subtotal = carrito.reduce((total, item) => total + (parseFloat(item.precio) * parseInt(item.cantidad)), 0);
+            const impuestos = subtotal * 0.03;
+            const total = subtotal + impuestos;
+            
+            // Confirmar pago
+            if (!confirm(`¿Confirmar pago de $${total.toFixed(2)} con tarjeta?`)) {
+                return;
+            }
+            
+            // Simular procesamiento de pago
+            const pagarBtn = document.getElementById('pagar-tarjeta');
+            const originalText = pagarBtn.innerHTML;
+            pagarBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+            pagarBtn.disabled = true;
+            
+            // Simular tiempo de procesamiento
+            setTimeout(() => {
+                // Simular pago exitoso (80% de probabilidad)
+                const exito = Math.random() > 0.2;
+                
+                if (exito) {
+                    mostrarExito('tarjeta');
+                } else {
+                    alert('Pago rechazado. Por favor, verifica los datos de tu tarjeta o intenta con otro método de pago.');
+                    pagarBtn.innerHTML = originalText;
+                    pagarBtn.disabled = false;
+                }
+            }, 2000);
+        }
+
+        // Procesar pago general
+        function procesarPago() {
+            if (carrito.length === 0) {
+                alert('Tu carrito está vacío. Agrega algunos juguetes antes de pagar.');
+                return;
+            }
+            
+            if (!metodoPago) {
+                alert('Por favor, selecciona un método de pago.');
+                return;
+            }
+            
+            if (metodoPago === 'tarjeta') {
+                // Para tarjeta, ya tiene su propio botón
+                procesarTarjeta();
+                return;
+            }
+            
+            // Para efectivo y QR, mostrar confirmación
+            const subtotal = carrito.reduce((total, item) => total + (parseFloat(item.precio) * parseInt(item.cantidad)), 0);
+            const impuestos = subtotal * 0.03;
+            const total = subtotal + impuestos;
+            
+            let mensaje = '';
+            if (metodoPago === 'efectivo') {
+                mensaje = `¿Confirmar compra por $${total.toFixed(2)}?\n\nMuestra el código QR en caja para pagar en efectivo.`;
+            } else if (metodoPago === 'qr') {
+                mensaje = `¿Confirmar compra por $${total.toFixed(2)}?\n\nEscanea el código QR con tu app de pagos para completar la transacción.`;
+            }
+            
+            if (confirm(mensaje)) {
+                mostrarExito(metodoPago);
+            }
+        }
+
+        // Mostrar mensaje de éxito
+        function mostrarExito(metodo) {
+            const mensajeExito = document.getElementById('mensaje-exito');
+            const numeroTransaccion = document.getElementById('numero-transaccion');
+            const pagarBtn = document.getElementById('pagar-btn');
+            
+            // Generar número de transacción
+            const transaccionId = 'TRX-' + Date.now().toString().substr(-8);
+            numeroTransaccion.textContent = transaccionId;
+            
+            // Mostrar mensaje
+            mensajeExito.style.display = 'block';
+            pagarBtn.disabled = true;
+            
+            // Desplazarse al mensaje
+            mensajeExito.scrollIntoView({ behavior: 'smooth' });
+            
+            // Vaciar carrito después del pago
+            setTimeout(() => {
+                carrito = [];
+                metodoPago = null;
+                actualizarCarrito();
+                
+                // Resetear botones de pago
+                document.querySelectorAll('.pago-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Ocultar detalles de pago
+                document.querySelectorAll('.pago-detalles').forEach(detalle => {
+                    detalle.classList.remove('active');
+                });
+                
+                // Resetear formulario de tarjeta
+                document.getElementById('numero-tarjeta').value = '';
+                document.getElementById('nombre-tarjeta').value = '';
+                document.getElementById('fecha-expiracion').value = '';
+                document.getElementById('cvv').value = '';
+                
+                // Habilitar botón de tarjeta
+                const tarjetaBtn = document.getElementById('pagar-tarjeta');
+                tarjetaBtn.innerHTML = '<i class="fas fa-lock"></i> Pagar con Tarjeta';
+                tarjetaBtn.disabled = false;
+                
+                // Ocultar mensaje después de 15 segundos
+                setTimeout(() => {
+                    mensajeExito.style.display = 'none';
+                }, 15000);
+            }, 3000);
+            
+            // Registrar en consola
+            console.log('Compra procesada con éxito:', {
+                metodo: metodo,
+                transaccionId: transaccionId,
+                fecha: new Date().toISOString()
+            });
+        }
+    </script>
+</body>
+</html>
